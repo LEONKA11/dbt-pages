@@ -12,19 +12,9 @@ const guides = await getCollection("community");
   <div class="guide-list">
     {
       guides.map(guide => (
-        <div class="guide-card">
-           <h2>
-             <a href={`/community/${guide.slug}`}>
-               {guide.data.title}
-             </a>
-           </h2>
-           
-           <p>{guide.data.description}</p>
-
-           <small>
-             By {guide.data.author}
-           </small>
-        </div>
+        <pre>
+          {JSON.stringify(guide.data, null, 2)}
+        </pre>
       ))
     }
   </div>
