@@ -2,7 +2,7 @@
 
 title: Beginner Saiyan Build
 
-author: Danny
+author: Tyndareus
 
 description: A beginner progression route for Saiyan characters.
 
