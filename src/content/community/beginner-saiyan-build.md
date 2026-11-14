@@ -1,5 +1,4 @@
 ---
-
 title: Beginner Saiyan Build
 author: Tyndareus
 description: A beginner progression route for Saiyan characters.
