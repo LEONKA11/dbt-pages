@@ -1,54 +1,28 @@
-\---
+---
 
 title: Beginner Saiyan Build
-
 author: Tyndareus
-
 description: A beginner progression route for Saiyan characters.
-
 published: 2026-11-14
+---
 
-\---
+# Overview
 
+This guide provides a simple progression path for new Saiyan players.
 
-
-\# Overview
-
-
-
-This guide provides a simple progression path
-
-for new Saiyan players.
-
-
-
-\## Early Game
-
-
+## Early Game
 
 Focus primarily on:
 
+* Ki
+* Training
+* Survival
 
-
-\- Ki
-
-\- Training
-
-\- Survival
-
-
-
-\## Mid Game
-
-
+## Mid Game
 
 Work towards unlocking transformations.
 
-
-
-\## Late Game
-
-
+## Late Game
 
 Optimise masteries and skill loadouts.
 
