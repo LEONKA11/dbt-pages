@@ -1,15 +1,31 @@
 :root {
-  --bg: #0f1117;
-  --panel: #181c24;
-  --text: #e8e8e8;
+  --bg: #0b0d12;
+  --surface: #141923
+  --surface-hover: #1b2230;
+  --text: #ececec;
   --accent: #ff9f1c;
 }
 
+html,
 body {
+  height: 100%
+}
+
+body {
+  display: flex,
+  flex-direction: column;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
+}
+
+main { 
+  padding: 2rem 0;
+}
+
+.site-content {
+  flex: 1;
 }
 
 .container {
@@ -18,8 +34,9 @@ body {
 }
 
 .nav {
-  background: var(--panel);
+  background: var(--surface);
   padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .nav-container {
@@ -56,13 +73,13 @@ a {
 }
 
 .card {
-  background: var(--panel);
+  background: var(--surface);
   padding: 1.5rem,
   border-radius: 8px;
 }
 
 .guide-card {
-  background: var(--panel);
+  background: var(--surface);
   padding: 1rem;
   margin-bottom: 1rem;
   border-radius: 8px;
@@ -72,5 +89,6 @@ a {
   margin-top: 4rem;
   padding: 2rem;
   text-align: center;
-  background: var(--panel);
+  background: var(--surface);
+  border-top: 1px solid rgba(255, 255, 255, .08);
 }
