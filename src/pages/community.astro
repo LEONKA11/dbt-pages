@@ -7,6 +7,8 @@ const guides = await getCollection("community");
 <BaseLayout title="Community Guides">
   <h1>Community Guides</h1>
 
+  <p>Total Guides: {guides.length}</p>
+
   <div class="guide-list">
     {
       guides.map(guide => (
