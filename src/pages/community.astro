@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+
+const base = import.meta.env.BASE_URL;
 const guides = await getCollection("community");
 ---
 
@@ -14,7 +16,7 @@ const guides = await getCollection("community");
       guides.map(guide => (
         <div class="guide-card">
            <h2>
-             <a href={`/community/${guide.slug}`}>
+             <a href={`${base}/community/${guide.slug}`}>
                {guide.data.title}
              </a>
            </h2>
