@@ -1,0 +1,76 @@
+:root {
+  --bg: #0f1117;
+  --panel: #181c24;
+  --text: #e8e8e8;
+  --accent: #ff9f1c;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+.nav {
+  background: var(--panel);
+  padding: 1rem;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.button {
+  background: var(--accent);
+  color: black;
+  padding: 12px 20px;
+  border-radius: 8px;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-coluns: repeat(auto-fit, minmax(220px, 1fr);
+}
+
+.card {
+  background: var(--panel);
+  padding: 1.5rem,
+  border-radius: 8px;
+}
+
+.guide-card {
+  background: var(--panel);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.footer {
+  margin-top: 4rem;
+  padding: 2rem;
+  text-align: center;
+  background: var(--panel);
+}
