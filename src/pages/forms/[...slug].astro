@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+    const guides = await getCollection("forms");
+
+    return guides.map(guide => ({
+        params: {
+            slug: guide.slug
+        },
+        props: {
+            guide
+        }
+    }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await guide.render();
+---
+
+<BaseLayout title={guide.data.title}>
+  <h1>{guide.data.title}</h1>
+  <p>
+    By {guide.data.author}
+  </p>
+
+  <Content/>
+</BaseLayout>
