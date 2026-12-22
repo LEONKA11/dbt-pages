@@ -33,6 +33,43 @@ jobs:
         with:
           path: ./dist
 
+      - name: Post Wiki to Discord
+        if: success()
+        shell: pwsh
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WIKI_WEBHOOK }}
+        run: |
+          if ([System.String]::IsNullOrWhiteSpace($env:DISCORD_WEBHOOK_URL)) {
+           throw "The DISCORD_WIKI_WEBHOOK secret has not been configured."
+          }
+
+          $wikiUrl = "https://tyndareus.github.io/dbt-pages/"
+          $payload = @{
+            username = "DBT Wiki Agent"
+            allowed_mentions = @{
+              parse = @()
+            }
+            embeds = @(
+              @{
+                title = "DBT Wiki Updated"
+                description = "The wiki has been updated: $wikiUrl"
+                url = $wikiUrl
+                color = 3447003
+                timestamp = (Get-Date).ToUniversalTime().ToString("o")
+              }
+            )
+          }
+
+          $json = $payload | ConvertTo-Json -Depth 10
+
+          Invoke-RestMethod `
+            -Uri $env:DISCORD_WEBHOOK_URL `
+            -Method Post `
+            -ContentType "application/json" `
+            -Body $json
+
+          Write-Host "Wiki update notification sent to Discord."          
+
   deploy:
     needs: build
 
