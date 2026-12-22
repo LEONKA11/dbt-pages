@@ -31,7 +31,21 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./dist        
+
+  deploy:
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy Wiki
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Post Wiki to Discord
         if: success()
@@ -68,17 +82,4 @@ jobs:
             -ContentType "application/json" `
             -Body $json
 
-          Write-Host "Wiki update notification sent to Discord."          
-
-  deploy:
-    needs: build
-
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          Write-Host "Wiki update notification sent to Discord."  
